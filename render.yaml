@@ -1,0 +1,19 @@
+# Configurazione automatica per Render.com (https://render.com)
+# Render legge questo file e crea il servizio web da solo.
+services:
+  - type: web
+    name: aula-di-corte
+    runtime: node
+    plan: free            # piano gratuito
+    region: frankfurt     # data center più vicino all'Italia
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm start
+    autoDeploy: true       # ripubblica da solo a ogni modifica su GitHub
+    envVars:
+      - key: LLM_PROVIDER
+        value: gemini
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      # La chiave segreta NON sta qui: la inserisci nella dashboard di Render.
+      - key: GEMINI_API_KEY
+        sync: false

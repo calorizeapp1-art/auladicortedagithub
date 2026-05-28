@@ -1,0 +1,28 @@
+{
+  "name": "aula-di-corte",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Simulatore interattivo di processo penale italiano con IA che interpreta i ruoli.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "concurrently -n server,client -c blue,magenta \"npm:dev:server\" \"npm:dev:client\"",
+    "dev:server": "node --watch --env-file-if-exists=.env server/index.js",
+    "dev:client": "npm --prefix client run dev",
+    "build": "npm --prefix client install --include=dev && npm --prefix client run build",
+    "start": "NODE_ENV=production node --env-file-if-exists=.env server/index.js",
+    "install:all": "npm install && npm --prefix client install"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.98.0",
+    "express": "^4.19.2"
+  },
+  "optionalDependencies": {
+    "@anthropic-ai/claude-agent-sdk": "^0.1.0"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}
